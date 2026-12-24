@@ -1,10 +1,15 @@
 abstract class Rekening {
-    private String nomor;
+    private final String nomor;
     private String nama;
     private long saldo;
+    private static int jumlahRekeningDibuat = 0;
 
-    public Rekening(String nomor, String nama, long saldo) {
-        this.nomor = nomor;
+    private Transaksi[] riwayat = new Transaksi[100];
+    private int jumlahTransaksi = 0;
+
+    public Rekening(String nama, long saldo) {
+        jumlahRekeningDibuat++;
+        nomor = String.format("REK-%04d", jumlahRekeningDibuat);
         this.nama = nama;
         this.saldo = saldo;
     }
@@ -27,6 +32,9 @@ abstract class Rekening {
         } else {
             System.out.println("Saldo berhasil ditambahkan sebanyak: " + jumlah);
             this.saldo = saldo + jumlah;
+            Transaksi transaksi = new Transaksi(JenisTransaksi.SETOR, jumlah, this.saldo);
+            riwayat[jumlahTransaksi] = transaksi;
+            jumlahTransaksi++;
             System.out.println("Total saldo sekarang: " + getSaldo());
         }
     }
@@ -40,8 +48,44 @@ abstract class Rekening {
         }
         System.out.println("Saldo berkurang sebanyak: " + jumlah);
         this.saldo = saldo - jumlah;
+        Transaksi transaksi = new Transaksi(JenisTransaksi.TARIK, jumlah, this.saldo);
+        riwayat[jumlahTransaksi] = transaksi;
+        jumlahTransaksi++;
         System.out.println("Total saldo sekarang: " + getSaldo());
     }
 
     abstract double hitungBunga();
+
+    @Override
+    public String toString() {
+//        return super.toString();
+        return "Rekening [ " + this.nomor + " - " + this.nama + ", " + "Saldo: " + this.saldo + "] ";
+    }
+
+    protected void kurangiSaldo(long jumlah) {
+        saldo -= jumlah;
+    }
+
+    public static int jumlahRekening() {
+        return jumlahRekeningDibuat;
+    }
+
+//    public void gantiNomor(String nomorBaru) {
+//        this.nomor = nomorBaru;
+//    }
+
+    // Bedanya final dan static
+    // Final - bilangan tersebut sudah bisa tidak diubah-ubah lagi (sudah fixed). Kalau ingin ...
+    // Diubah lagi, mau tidak mau harus mengubahnya di deklarasi awal. Tidak bisa pakai setA()..
+    // Kalau Static - Variabel tersebut jadi milik class, bukan milik masing-masing objek.
+    // Static ditulis di level class di luar function (method), itu membuat 1 penghitung saja, ...
+    // dan hitungan lain jadi nyambung.
+    // Static final: gabungan - cuma ada satu di seluruh class dan tidak bisa diubah.
+
+    public void cekMutasi() {
+        for (int i = 0; i < jumlahTransaksi; i++) {
+            Transaksi t = riwayat[i];
+            System.out.println(t.jenis().getLabel() + " " + t.jumlah() + " | " + t.saldo());
+        }
+    }
 }

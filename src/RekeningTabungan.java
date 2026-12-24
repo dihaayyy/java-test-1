@@ -1,7 +1,7 @@
 public class RekeningTabungan extends Rekening {
     private static final double BUNGA = 0.02;
-    public RekeningTabungan(String nomor, String nama, long saldo) {
-        super(nomor, nama, saldo);
+    public RekeningTabungan(String nama, long saldo) {
+        super(nama, saldo);
     }
 
     @Override

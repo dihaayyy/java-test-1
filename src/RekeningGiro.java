@@ -1,7 +1,8 @@
-public class RekeningGiro extends Rekening {
+public class RekeningGiro extends Rekening implements BiayaAdmin {
     private static  final double BUNGA = 0.005;
-    public RekeningGiro(String nomor, String nama, long saldo) {
-        super(nomor, nama, saldo);
+    private static final long BIAYA_ADMIN = 15_000;
+    public RekeningGiro(String nama, long saldo) {
+        super(nama, saldo);
     }
 
     @Override
@@ -11,5 +12,20 @@ public class RekeningGiro extends Rekening {
         } else {
             return 0;
         }
+    }
+
+    @Override
+    public long biayaBulanan() {
+        return BIAYA_ADMIN;
+    }
+
+    @Override
+    public void potongBiaya() {
+        kurangiSaldo(biayaBulanan());
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + "[GIRO]";
     }
 }
