@@ -1,3 +1,4 @@
+@Deskripsi("Rekening tabungan Giro - untuk bisnis")
 public class RekeningGiro extends Rekening implements BiayaAdmin {
     private static  final double BUNGA = 0.005;
     private static final long BIAYA_ADMIN = 15_000;

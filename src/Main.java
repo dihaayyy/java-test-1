@@ -1,6 +1,15 @@
 public class Main {
     static void main(String[] args) {
         RekeningTabungan r = new RekeningTabungan( "Dihya", 500000);
+
+        r.setNotification(new Notification() {
+            @Override
+            public void kirim(String pesan) {
+                System.out.println("[Notification] " + pesan);
+            }
+        });
+
+
         System.out.println(r.getSaldo());
         r.setor(200000);
         System.out.println(r.getSaldo());
@@ -50,5 +59,48 @@ public class Main {
         System.out.println("Jumlah Rekening: " + Rekening.jumlahRekening());
         System.out.println(JenisTransaksi.SETOR.getLabel());
         r.cekMutasi();
+
+        Rekening sari = daftar[0];
+
+        sari.setNotification(new Notification() {
+            @Override
+            public void kirim(String pesan) {
+                System.out.println("[EMAIL] " + pesan);
+            }
+        });
+
+        try {
+            r.transfer(sari, 100000);
+            System.out.println("Transfer 100rb berhasil!");
+        } catch (SaldoTidakCukupException e) {
+            System.out.println(e.getMessage());
+        }
+        System.out.println("Dihya: " + r.getSaldo());
+        System.out.println("Sari: " + sari.getSaldo());
+
+        r.cekMutasi();
+        sari.cekMutasi();
+
+        try {
+            r.transfer(sari, 10000);
+            System.out.println("Transfer berhasil!");
+        } catch (SaldoTidakCukupException | IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } finally {
+            System.out.println("Transaksi selesai diproses");
+        }
+
+        try (StrukPrinter struk = new StrukPrinter()) {
+            r.transfer(sari, 10000);
+            struk.cetak("Transfer 100000 ke " + sari.getNomor());
+        } catch (SaldoTidakCukupException e) {
+            System.out.println(e.getMessage());
+        }
+
+        Deskripsi deskripsiGiro = RekeningGiro.class.getAnnotation(Deskripsi.class);
+        System.out.println("Rekening Giro: " + deskripsiGiro.value());
+
+        Deskripsi deskripsiTabungan = RekeningTabungan.class.getAnnotation(Deskripsi.class);
+        System.out.println("Rekening Tabungan: " + deskripsiTabungan.value());
     }
 }
