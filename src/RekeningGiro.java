@@ -1,17 +1,20 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 @Deskripsi("Rekening tabungan Giro - untuk bisnis")
 public class RekeningGiro extends Rekening implements BiayaAdmin {
-    private static  final double BUNGA = 0.005;
+    private static  final BigDecimal BUNGA = new BigDecimal("0.005");
     private static final long BIAYA_ADMIN = 15_000;
     public RekeningGiro(String nama, long saldo) {
         super(nama, saldo);
     }
 
     @Override
-    double hitungBunga() {
-        if (getSaldo() > 10000000) {
-        return getSaldo() * BUNGA;
+    BigDecimal hitungBunga() {
+        if (getSaldo() > 10_000_000) {
+        return BigDecimal.valueOf(getSaldo()).multiply(BUNGA).setScale(2, RoundingMode.HALF_UP);
         } else {
-            return 0;
+            return BigDecimal.ZERO.setScale(2);
         }
     }
 

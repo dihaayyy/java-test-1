@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+
 abstract class Rekening {
     private final String nomor;
     private String nama;
@@ -54,7 +56,7 @@ abstract class Rekening {
         sendNotification("Tarik " + jumlah + " berhasil. Saldo: " + saldo);
     }
 
-    abstract double hitungBunga();
+    abstract BigDecimal hitungBunga();
 
     @Override
     public String toString() {
