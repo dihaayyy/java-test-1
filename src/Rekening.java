@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.util.Objects;
 
 abstract class Rekening {
     private final String nomor;
@@ -12,6 +13,7 @@ abstract class Rekening {
     private Notification notification;
 
     public Rekening(String nama, long saldo) {
+        Objects.requireNonNull(nama, "Nama nasabah wajib diisi!");
         jumlahRekeningDibuat++;
         nomor = String.format("REK-%04d", jumlahRekeningDibuat);
         this.nama = nama;

@@ -1,3 +1,7 @@
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Objects;
+
 public class Main {
     static void main(String[] args) {
         RekeningTabungan r = new RekeningTabungan( "Dihya", 500000);
@@ -102,5 +106,35 @@ public class Main {
 
         Deskripsi deskripsiTabungan = RekeningTabungan.class.getAnnotation(Deskripsi.class);
         System.out.println("Rekening Tabungan: " + deskripsiTabungan.value());
+
+        int[] mutasi = {500000, -200000, -50000, 1000000, -300000};
+        System.out.println(mutasi);
+        System.out.println(Arrays.toString(mutasi));
+
+        Arrays.sort(mutasi);
+        System.out.println(Arrays.toString(mutasi));
+
+        Arrays.sort(daftar, new Comparator<Rekening>() {
+            @Override
+            public int compare(Rekening a, Rekening b) {
+                return Long.compare(a.getSaldo(), b.getSaldo());
+            }
+        });
+
+        for (Rekening individu : daftar) {
+            System.out.println(individu);
+        }
+
+        try {
+            new RekeningTabungan(null, 100000);
+        } catch (NullPointerException exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        String norekA = null;
+        String norekB = "REK-0001";
+        System.out.println(Objects.equals(norekA, norekB));
+
+        System.out.println(Rekening.jumlahRekening());
     }
 }
